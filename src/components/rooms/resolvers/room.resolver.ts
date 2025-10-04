@@ -4,16 +4,17 @@ export function resolveRoom(room) {
     key: room.key,
     name: room.name,
     members: room.members.map(
-      (member) => resolveMember(member.user, member.name, member.score)
+      (member) => resolveMember(member)
     ),
   };
 }
 
 
-export function resolveMember(user, name = null, score = null) {
+export function resolveMember(member, allowId?: boolean) {
   return {
-    id: user._id,
-    name: name ?? user.name,
-    score: score,
+    id: allowId && member._id,
+    name: member.name,
+    score: member.score,
+    isHost: member.isHost,
   };
 }

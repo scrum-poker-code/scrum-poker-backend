@@ -1,6 +1,5 @@
 import { Injectable } from "@nestjs/common";
 import { getIp } from "./ip.decorator";
-import { User } from "../../components/users/entities/user.entity";
 import { ClsService } from "nestjs-cls";
 import { Request } from "express";
 
@@ -18,10 +17,6 @@ export class RequestService {
 
   ip() {
     return getIp(this.request());
-  }
-
-  user() {
-    return <User>this.request().user;
   }
 
   header(name, defaultValue = null) {

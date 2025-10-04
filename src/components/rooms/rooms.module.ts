@@ -3,15 +3,15 @@ import {MongooseModule} from '@nestjs/mongoose';
 import {Room, RoomSchema} from './schemas/room.schema';
 import {RoomsController} from './rooms.controller';
 import {RoomsService} from './rooms.service';
-import {UsersModule} from '../users/users.module';
+import {Member, MemberSchema} from './schemas/member.schema';
 
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       {name: Room.name, schema: RoomSchema, collection: Room.collection},
+      {name: Member.name, schema: MemberSchema, collection: Member.collection},
     ]),
-    UsersModule,
   ],
   controllers: [
     RoomsController,

@@ -1,6 +1,7 @@
 import {Prop, Schema, SchemaFactory} from '@nestjs/mongoose';
-import {Document, ObjectId, Types} from 'mongoose';
+import {Document} from 'mongoose';
 import {CardTypeEnum} from '../enums/card-type.enum';
+import {MemberDocument} from './member.schema';
 
 
 export type RoomDocument = Room & Document;
@@ -21,8 +22,7 @@ export class Room {
   @Prop()
   cardType: CardTypeEnum;
 
-  @Prop()
-  members: [any];
+  members?: MemberDocument[];
 }
 
 export const RoomSchema = SchemaFactory.createForClass(Room);
